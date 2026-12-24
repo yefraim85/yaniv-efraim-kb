@@ -161,10 +161,12 @@ const NAV_CONFIG = [
 ];
 
 // קישורים קטנים שצמודים לתחתית סרגל הצד, מתחת לניווט הראשי.
+// href הוא נתיב בתוך המאגר; url הוא כתובת מלאה מחוץ למאגר.
 const SIDEBAR_BOTTOM_LINKS = [
   { label: "על מאגר הידע", href: "about-kb/index.html" },
   { label: "על יניב", href: "about-yaniv/index.html" },
   { label: "בקרוב", href: "tasks/index.html" },
+  { label: "לאתר של יניב", url: "https://www.yanivefraim.com/" },
 ];
 
 // קישורים משפטיים שמופיעים בפוטר של כל דף.
@@ -318,7 +320,7 @@ const SITE_FOOTER_TEXT = "יניב אפרים — מאגר ידע אישי, לש
     SIDEBAR_BOTTOM_LINKS.forEach((item) => {
       const li = document.createElement("li");
       const a = document.createElement("a");
-      a.href = prefix + item.href;
+      a.href = item.url || prefix + item.href;
       a.textContent = item.label;
       if (isActive(item.href)) a.classList.add("active");
       li.appendChild(a);
@@ -424,7 +426,7 @@ const SITE_FOOTER_TEXT = "יניב אפרים — מאגר ידע אישי, לש
     FOOTER_LEGAL_LINKS.forEach((item) => {
       const li = document.createElement("li");
       const a = document.createElement("a");
-      a.href = prefix + item.href;
+      a.href = item.url || prefix + item.href;
       a.textContent = item.label;
       li.appendChild(a);
       ul.appendChild(li);
@@ -451,7 +453,7 @@ const SITE_FOOTER_TEXT = "יניב אפרים — מאגר ידע אישי, לש
       items.forEach((item) => {
         const li = document.createElement("li");
         const a = document.createElement("a");
-        a.href = prefix + item.href;
+        a.href = item.url || prefix + item.href;
         a.textContent = item.label;
         li.appendChild(a);
 
