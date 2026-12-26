@@ -109,13 +109,10 @@
         }
       } catch (e) {}
 
-      // קישור "הביתה" שעובד בכל סביבה: תת-נתיב של GitHub Pages
-      // (למשל /yaniv-efraim-kb/), דומיין אישי, או localhost.
-      var parts = location.pathname.split("/").filter(Boolean);
-      var base = "/";
-      if (location.hostname.indexOf("github.io") !== -1 && parts.length) {
-        base = "/" + parts[0] + "/";
-      }
+      // קישור "הביתה" שעובד בכל סביבה: yanivefraim.com/kb/, הכתובת הישנה
+      // ב-GitHub Pages (/yaniv-efraim-kb/), או localhost.
+      var first = location.pathname.split("/")[1];
+      var base = first === "kb" || first === "yaniv-efraim-kb" ? "/" + first + "/" : "/";
       document.getElementById("home").setAttribute("href", base);
     })();
   </script>

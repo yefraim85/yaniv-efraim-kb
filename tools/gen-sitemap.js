@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const BASE_URL = "https://yefraim85.github.io/yaniv-efraim-kb/";
+const { BASE_URL } = require("./site-url");
 
 const HEBREW_MONTHS = {
   "בינואר": "01", "בפברואר": "02", "במרץ": "03", "באפריל": "04",
